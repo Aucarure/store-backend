@@ -8,7 +8,14 @@ const authRouter = require('./routes/auth');
 const app = express();
 
 // Middlewares
-app.use(cors());
+app.use(cors({
+  origin: [
+    'http://localhost:3000',
+    'http://localhost:3001',
+    'https://store-frontend-eosin-sigma.vercel.app'
+  ],
+  credentials: true
+}));
 app.use(express.json());
 
 // Rutas
